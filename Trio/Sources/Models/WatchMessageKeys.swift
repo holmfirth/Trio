@@ -85,6 +85,7 @@ enum WatchMessageKeys {
     static let watchReadingsSensor = "watchReadingsSensor"
     /// Phone to watch: when the phone's own CGM last delivered a current reading (seconds since 1970).
     static let phoneOwnReadingAt = "phoneOwnReadingAt"
+    static let watchNightscout = "watchNightscout"
     /// mg/dL bounds, target and color scheme the watch colors its own readings by.
     static let glucoseRangeLow = "glucoseRangeLow"
     static let glucoseRangeHigh = "glucoseRangeHigh"
