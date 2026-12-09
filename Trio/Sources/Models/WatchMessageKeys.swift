@@ -86,6 +86,10 @@ enum WatchMessageKeys {
     /// Phone to watch: when the phone's own CGM last delivered a current reading (seconds since 1970).
     static let phoneOwnReadingAt = "phoneOwnReadingAt"
     static let watchNightscout = "watchNightscout"
+    /// Watch to phone, as application context: the watch's battery for the device status.
+    static let watchBattery = "watchBattery"
+    /// Phone to watch: Settings › Apple Watch › Watch Battery to Nightscout.
+    static let watchBatteryToNightscout = "watchBatteryToNightscout"
     /// mg/dL bounds, target and color scheme the watch colors its own readings by.
     static let glucoseRangeLow = "glucoseRangeLow"
     static let glucoseRangeHigh = "glucoseRangeHigh"
