@@ -415,6 +415,7 @@ final class BaseWatchManager: NSObject, WCSessionDelegate, Injectable, WatchMana
                 watchState.complicationColorMode = self.settingsManager.settings.watchComplicationColorMode
 
                 watchState.useCriticalAlertsWatch = self.settingsManager.settings.useCriticalAlertsWatch
+                watchState.watchBatteryToNightscout = self.settingsManager.settings.watchBatteryToNightscout
                 watchState.showForecast = self.settingsManager.settings.showForecastWatch
                 watchState.isForecastCone = self.settingsManager.settings.forecastDisplayType == .cone
 
@@ -646,6 +647,7 @@ final class BaseWatchManager: NSObject, WCSessionDelegate, Injectable, WatchMana
         dictionary[WatchMessageKeys.forecastData] = forecastData
 
         dictionary[WatchMessageKeys.useCriticalAlertsWatch] = state.useCriticalAlertsWatch
+        dictionary[WatchMessageKeys.watchBatteryToNightscout] = state.watchBatteryToNightscout
         dictionary[WatchMessageKeys.watchSensorConfiguration] = state.watchSensorConfiguration
         dictionary[WatchMessageKeys.watchReadsSensor] = state.watchReadsSensor
         if let own = state.phoneOwnReadingAt {
@@ -953,6 +955,12 @@ final class BaseWatchManager: NSObject, WCSessionDelegate, Injectable, WatchMana
                 }
                 return
             }
+        }
+    }
+
+    func session(_: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
+        if let battery = applicationContext[WatchMessageKeys.watchBattery] as? [String: Any] {
+            WatchBatteryStore.store(battery)
         }
     }
 

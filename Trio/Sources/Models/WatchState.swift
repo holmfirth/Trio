@@ -48,6 +48,7 @@ struct WatchState: Hashable, Equatable, Sendable, Encodable, Decodable {
     var phoneOwnReadingAt: Date?
     var useCriticalAlertsWatch: Bool = false
     var watchNightscout: WatchNightscoutCredentials? = nil
+    var watchBatteryToNightscout: Bool = false
     /// The range and color scheme the watch colors its own readings by.
     var glucoseRangeLow: Decimal = 70
     var glucoseRangeHigh: Decimal = 180
@@ -67,6 +68,7 @@ struct WatchState: Hashable, Equatable, Sendable, Encodable, Decodable {
             lhs.phoneOwnReadingAt == rhs.phoneOwnReadingAt &&
             lhs.useCriticalAlertsWatch == rhs.useCriticalAlertsWatch &&
             lhs.watchNightscout == rhs.watchNightscout &&
+            lhs.watchBatteryToNightscout == rhs.watchBatteryToNightscout &&
             lhs.glucoseRangeLow == rhs.glucoseRangeLow &&
             lhs.glucoseRangeHigh == rhs.glucoseRangeHigh &&
             lhs.glucoseRangeTarget == rhs.glucoseRangeTarget &&
@@ -152,6 +154,7 @@ struct WatchState: Hashable, Equatable, Sendable, Encodable, Decodable {
         hasher.combine(phoneOwnReadingAt)
         hasher.combine(useCriticalAlertsWatch)
         hasher.combine(watchNightscout)
+        hasher.combine(watchBatteryToNightscout)
         hasher.combine(glucoseRangeLow)
         hasher.combine(glucoseRangeHigh)
         hasher.combine(glucoseRangeTarget)
