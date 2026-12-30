@@ -987,7 +987,7 @@ final class BaseWatchManager: NSObject, WCSessionDelegate, Injectable, WatchMana
 
     /// Readings the watch read itself that this phone's CGM missed; taken only from the phone's current sensor.
     @MainActor private func receiveWatchReadings(_ raw: [[Any]], sensor: String?) {
-        guard let cgm = fetchGlucoseManager.cgmManager as? DeviceConfigurationSharing, cgm.isConfigurationSharingEnabled else {
+        guard let cgm = fetchGlucoseManager.cgmManager as? PluginConfigurationSharing, cgm.isConfigurationSharingEnabled else {
             info(.watch, "\(raw.count) reading(s) from the watch left out: the CGM no longer shares with the watch")
             return
         }
